@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Bicol Waves</title>
+     <link rel="icon" type="image/png" href="BicolWaveslogo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@400;700;800;900&family=League+Spartan:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           PAGE TRANSITION
+        ========================================= */
+        body {
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+        body.fade-in  { opacity: 1; }
+        body.fade-out { opacity: 0; }
+
+        /* =========================================
+           BASE
+        ========================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4fbfd;
+            scroll-behavior: smooth;
+        }
+
+        .section   { padding: 10px 20px 80px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* --- LOGO (upper left) --- */
+        .logo {
+            position: absolute;
+            top: -30px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: -10px;
+            text-decoration: none;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .logo img {
+            height: 180px;
+            width: auto;
+            display: block;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+        }
+
+        .logo-text {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            line-height: 1.2;
+            margin-top: 18px;
+            left: 80%;
+            position: absolute;
+        }
+
+        .logo:hover {
+            transform: scale(1.06);
+            filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 18px rgba(0, 255, 255, 0.5));
+        }
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+        nav {
+            position: absolute;
+            top: 25px;
+            right: 5%;
+            background: #00a3cc8d;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(3px);
+            padding: 22px 60px;
+            border-radius: 40px;
+            display: flex;
+            gap: 55px;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.25rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            transition: color 0.4s ease, transform 0.4s ease, text-shadow 0.4s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: #e5ff22;
+            transform: translateY(-2px);
+            text-shadow: 0 0 8px rgba(229,255,34,0.182), 0 0 15px rgba(229,255,34,0.304);
+        }
+
+        /* =========================================
+           HERO
+        ========================================= */
+        .contact-hero {
+            position: relative;
+            background: linear-gradient(135deg, #006080 0%, #21bad3 100%);
+            padding: 180px 20px 220px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .contact-hero h1 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            line-height: 1;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-hero p {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            margin-top: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .waves-container {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            line-height: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .waves-container svg {
+            width: 100%;
+            height: 15%;
+            min-height: 120px;
+            max-height: 250px;
+            display: block;
+        }
+
+        /* =========================================
+           CONTACT LAYOUT
+        ========================================= */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* =========================================
+           INFO CARDS (left column)
+        ========================================= */
+        .info-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 28px 28px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,163,204,0.2);
+        }
+
+        .info-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #00ffff 0%, #27a9ca 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.4rem;
+        }
+
+        .info-card-text h4 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.15rem;
+            color: #004860;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .info-card-text p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Social links card */
+        .social-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .social-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,163,204,0.2);
+        }
+
+        .social-card h4 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.15rem;
+            color: #004860;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 50px;
+            border: 2px solid #27a9ca;
+            color: #27a9ca;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(90deg, #00ffff 0%, #27a9ca 100%);
+            border-color: transparent;
+            color: #004860;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(39,169,202,0.3);
+        }
+
+        /* =========================================
+           CONTACT FORM (right column)
+        ========================================= */
+        .form-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 45px 45px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+        }
+
+        .form-card h2 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #004860;
+            margin-bottom: 6px;
+        }
+
+        .form-card .form-subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            color: #27a9ca;
+            margin-bottom: 32px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #004860;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0f0f5;
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            color: #333;
+            background: #f9fdfe;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #27a9ca;
+            box-shadow: 0 0 0 4px rgba(39,169,202,0.12);
+            background: #fff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2327a9ca' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+        }
+
+        /* Submit button — matches beaches search button style */
+        .submit-btn {
+            width: 100%;
+            padding: 1.1rem 2rem;
+            background: linear-gradient(90deg, #00ffff 0%, #27a9ca 100%);
+            color: #004860;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(39,169,202,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            letter-spacing: 0.5px;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(0,255,255,0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Success message */
+        .success-msg {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #e0f7fa;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .success-msg .success-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .success-msg h4 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.4rem;
+            color: #004860;
+            margin-bottom: 6px;
+        }
+
+        .success-msg p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+
+
+        /* =========================================
+           ABOUT US
+        ========================================= */
+        .about-section {
+            background: linear-gradient(135deg, #006080 0%, #21bad3 100%);
+            padding: 80px 20px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: #f4fbfd;
+            clip-path: ellipse(55% 100% at 50% 0%);
+        }
+
+        .about-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .about-text .about-subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: #e5ff22;
+            margin-bottom: 24px;
+        }
+
+        .about-text p {
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.88);
+            margin-bottom: 16px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(6px);
+            border-radius: 20px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .stat-card .stat-number {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #e5ff22;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 850px) {
+            .about-inner { grid-template-columns: 1fr; gap: 40px; }
+            .about-text h2 { font-size: 2.8rem; }
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+      footer {
+    background: #004860;
+    color: rgba(255,255,255,0.7);
+    padding: 60px 20px 40px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Brand container (logo + text) */
+footer .footer-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px; /* better spacing */
+    margin-bottom: 10px;
+}
+
+/* Logo image */
+        footer .footer-logo-img {
+            height: 120px;
+            width: auto;
+            object-fit: contain;
+            left: 37.2%;
+            position: absolute;
+        }
+
+/* Text logo */
+footer .footer-logo {
+    font-family: 'League Spartan', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* Description text */
+footer p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+/* Links */
+footer .footer-links {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+footer .footer-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+footer .footer-links a:hover {
+    color: #e5ff22;
+}
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+        @media (max-width: 1024px) {
+            nav { width: 95%; padding: 15px 30px; }
+            .contact-hero h1 { font-size: 4rem; }
+            .form-card { padding: 35px 30px; }
+        }
+
+        @media (max-width: 850px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav { flex-wrap: wrap; justify-content: center; gap: 15px; padding: 15px; border-radius: 20px; right: 5%; left: 5%; }
+            .contact-hero { padding: 140px 20px 80px; }
+            .contact-hero h1 { font-size: 3rem; }
+            .contact-hero p  { font-size: 1.6rem; }
+            .form-card { padding: 28px 22px; }
+        }
+    </style>
+</head>
+<body>
+
+            <!-- Logo: upper left -->
+        <a href="home2.html" class="logo">
+            <img src="BicolWaveslogo.png" alt="Bicol Waves Logo">
+            <span class="logo-text">BICOL WAVES</span>
+        </a>
+
+    <nav>
+        <a href="home2.html"       class="nav-link">Home</a>
+        <a href="beaches.html"     class="nav-link">Beaches</a>
+        <a href="destination.html" class="nav-link">Destinations</a>
+        <a href="blog.html"                class="nav-link">Blog</a>
+        <a href="contact.html"     class="nav-link active">Contact</a>
+    </nav>
+
+    <!-- HERO -->
+    <div class="contact-hero">
+        <h1>Get in Touch</h1>
+        <p>We'd love to hear from you</p>
+
+        <div class="waves-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="#f4fbfd" fill-opacity="1"
+                      d="M0,192L48,186.7C96,181,192,171,288,181.3C384,192,480,224,576,208C672,192,768,128,864,122.7C960,117,1056,171,1152,197.3C1248,224,1344,224,1392,224L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="section">
+        <div class="container">
+            <div class="contact-grid">
+
+                <!-- LEFT: Info -->
+                <div class="info-stack">
+                    <div class="info-card">
+                        <div class="info-icon">📍</div>
+                        <div class="info-card-text">
+                            <h4>Our Location</h4>
+                            <p>Naga City, Camarines Sur<br>Bicol Region, Philippines</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">✉️</div>
+                        <div class="info-card-text">
+                            <h4>Email Us</h4>
+                            <p>hello@bicolwaves.ph<br>support@bicolwaves.ph</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">📞</div>
+                        <div class="info-card-text">
+                            <h4>Call Us</h4>
+                            <p>+63 912 345 6789<br>Mon – Fri, 9 AM – 6 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">🕐</div>
+                        <div class="info-card-text">
+                            <h4>Response Time</h4>
+                            <p>We reply within 24 hours.<br>Usually much faster!</p>
+                        </div>
+                    </div>
+
+                    <div class="social-card">
+                        <h4>Follow Our Journey</h4>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/" class="social-link">📘 Facebook</a>
+                            <a href="https://www.instagram.com/" class="social-link">📸 Instagram</a>
+                            <a href="https://www.tiktok.com/" class="social-link">🎵 TikTok</a>
+                            <a href="https://www.youtube.com/" class="social-link">▶️ YouTube</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Form -->
+                <div class="form-card">
+                    <h2>Send a Message</h2>
+                    <p class="form-subtitle">Let's plan your Bicol adventure!</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fname">First Name</label>
+                            <input type="text" id="fname" placeholder="Juan">
+                        </div>
+                        <div class="form-group">
+                            <label for="lname">Last Name</label>
+                            <input type="text" id="lname" placeholder="dela Cruz">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="juan@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="topic">Topic</label>
+                        <select id="topic">
+                            <option value="" disabled selected>Choose a topic…</option>
+                            <option>Travel Inquiry</option>
+                            <option>Beach Recommendations</option>
+                            <option>Tour Packages</option>
+                            <option>Partnership / Collaboration</option>
+                            <option>Report an Issue</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Tell us what you're looking for, where you'd like to go, or any questions you have about Bicol…"></textarea>
+                    </div>
+
+                    <button class="submit-btn" onclick="handleSubmit()">Send Message 🌊</button>
+
+                    <div class="success-msg" id="success-msg">
+                        <div class="success-icon">🎉</div>
+                        <h4>Message Sent!</h4>
+                        <p>Thanks for reaching out. We'll get back to you within 24 hours.</p>
+                    </div>
+                </div>
+
+            </div><!-- /contact-grid -->
+
+
+
+        </div>
+    </div>
+
+    <!-- ABOUT US -->
+    <div class="about-section">
+        <div class="about-inner">
+            <div class="about-text">
+                <h2>About Us</h2>
+                <p class="about-subtitle">Passionate about Bicol's coasts</p>
+                <p>Bicol Waves was born from a deep love for the Philippines' most underrated region. We are a team of local guides, travel writers, and ocean enthusiasts who grew up along these shores and want to share their magic with the world.</p>
+                <p>From the whale sharks of Donsol to the surf breaks of Catanduanes, from Mayon's volcanic black sand to the hidden pink shores of Sorsogon — we believe Bicol deserves to be on every traveler's map.</p>
+                <p>Our mission is simple: connect adventurers with the real, unspoiled beauty of Bicol, responsibly and sustainably.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Beaches Listed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Provinces Covered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10k+</div>
+                    <div class="stat-label">Happy Travelers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Local Team</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-brand">
+            <img src="BicolWaveslogo.png" alt="Bicol Waves Logo" class="footer-logo-img">
+            <div class="footer-logo">BICOL WAVES</div>
+        </div>
+        <div class="footer-links">
+            <a href="home2.html" class="nav-link">Home</a>
+            <a href="beaches.html" class="nav-link">Beaches</a>
+            <a href="destination.html" class="nav-link">Destinations</a>
+            <a href="blog.html" class="nav-link">Blog</a>
+            <a href="Contact.html" class="nav-link">Contact</a>
+        </div>
+        <p>© 2025 Bicol Waves. Celebrating the coasts of the Bicol Region.</p>
+    </footer>
+
+    <script>
+        // =========================================
+        // FORM SUBMIT
+        // =========================================
+        function handleSubmit() {
+            const fname   = document.getElementById('fname').value.trim();
+            const email   = document.getElementById('email').value.trim();
+            const topic   = document.getElementById('topic').value;
+            const message = document.getElementById('message').value.trim();
+
+            if (!fname || !email || !topic || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Show success
+            document.getElementById('success-msg').style.display = 'block';
+            document.querySelector('.submit-btn').style.display = 'none';
+
+            // Reset after 5 seconds
+            setTimeout(() => {
+                document.getElementById('fname').value    = '';
+                document.getElementById('lname').value   = '';
+                document.getElementById('email').value   = '';
+                document.getElementById('topic').value   = '';
+                document.getElementById('message').value = '';
+                document.getElementById('success-msg').style.display = 'none';
+                document.querySelector('.submit-btn').style.display  = 'block';
+            }, 5000);
+        }
+
+        // =========================================
+        // PAGE TRANSITIONS
+        // =========================================
+        window.onload = () => {
+            document.body.classList.add('fade-in');
+        };
+
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                document.body.classList.remove('fade-out');
+                document.body.classList.add('fade-in');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const target = this.getAttribute('href');
+                    if (target && target !== '#' && !target.startsWith('#') && !target.includes('?')) {
+                        e.preventDefault();
+                        document.body.classList.remove('fade-in');
+                        document.body.classList.add('fade-out');
+                        setTimeout(() => { window.location.href = target; }, 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

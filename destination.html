@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Bicol Waves</title>
+     <link rel="icon" type="image/png" href="BicolWaveslogo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@400;700;800;900&family=League+Spartan:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           PAGE TRANSITION
+        ========================================= */
+        body {
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+        body.fade-in  { opacity: 1; }
+        body.fade-out { opacity: 0; }
+
+        /* =========================================
+           BASE
+        ========================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4fbfd;
+            scroll-behavior: smooth;
+        }
+
+        .section   { padding: 80px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .logo {
+            position: absolute;
+            top: -30px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: -10px;
+            text-decoration: none;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .logo img {
+            height: 180px;
+            width: auto;
+            display: block;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+        }
+
+        .logo-text {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            line-height: 1.2;
+            margin-top: 18px;
+            left: 80%;
+            position: absolute;
+        }
+
+        .logo:hover {
+            transform: scale(1.06);
+            filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 18px rgba(0, 255, 255, 0.5));
+        }
+
+
+        /* =========================================
+           NAVIGATION  — identical to beaches.html
+        ========================================= */
+        nav {
+            position: absolute;
+            top: 25px;
+            right: 5%;
+            background: #00a3cc8d;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(3px);
+            padding: 22px 60px;
+            border-radius: 40px;
+            display: flex;
+            gap: 55px;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.25rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            transition: color 0.4s ease, transform 0.4s ease, text-shadow 0.4s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: #e5ff22;
+            transform: translateY(-2px);
+            text-shadow: 0 0 8px rgba(229,255,34,0.182), 0 0 15px rgba(229,255,34,0.304);
+        }
+
+        /* =========================================
+           HERO  — mirrors beaches-hero
+        ========================================= */
+        .destinations-hero {
+            position: relative;
+            background: linear-gradient(135deg, #006080 0%, #21bad3 100%);
+            padding: 180px 20px 100px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .destinations-hero h1 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            line-height: 1;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .destinations-hero p {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            margin-top: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Hero Wave */
+        .waves-container {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            line-height: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+            .waves-container svg {
+            width: 100%;
+            height: 120px; 
+            min-height: 120px;
+            max-height: 300px; 
+            display: block;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 0 0 50px 0;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 2px solid #27a9ca;
+            background: transparent;
+            color: #27a9ca;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(90deg, #00ffff 0%, #27a9ca 100%);
+            border-color: transparent;
+            color: #004860;
+            box-shadow: 0 6px 15px rgba(39,169,202,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           DESTINATIONS GRID  — mirrors beaches-grid
+        ========================================= */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .dest-card {
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dest-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,163,204,0.3);
+        }
+
+        .dest-card:hover .dest-card-img img {
+            transform: scale(1.05);
+        }
+
+        .dest-card-img {
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+            background-color: #e0f7fa;
+        }
+
+        .dest-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .dest-card-body {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .dest-card-body h3 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #004860;
+            margin-bottom: 8px;
+        }
+
+        .dest-card-body p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 14px;
+            flex-grow: 1;
+        }
+
+        /* Meta row (best time / type) */
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .meta-row .best-time { color: #27a9ca; }
+        .meta-row .type-label { color: #00838f; }
+
+        /* Rating */
+        .rating {
+            color: #FFD700;
+            font-size: 1rem;
+            margin-bottom: 14px;
+            letter-spacing: 2px;
+        }
+
+        /* Province tag — matches beach-province-tag */
+        .dest-province-tag {
+            background: #e0f7fa;
+            color: #00838f;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            align-self: flex-start;
+        }
+
+        /* Hidden cards when filtered */
+        .dest-card.hide { display: none; }
+
+        /* =========================================
+           FOOTER  — identical to beaches.html
+        ========================================= */
+      footer {
+    background: #004860;
+    color: rgba(255,255,255,0.7);
+    padding: 60px 20px 40px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Brand container (logo + text) */
+footer .footer-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px; /* better spacing */
+    margin-bottom: 10px;
+}
+
+/* Logo image */
+        footer .footer-logo-img {
+            height: 120px;
+            width: auto;
+            object-fit: contain;
+            left: 37.2%;
+            position: absolute;
+        }
+
+/* Text logo */
+footer .footer-logo {
+    font-family: 'League Spartan', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* Description text */
+footer p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+/* Links */
+footer .footer-links {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+footer .footer-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+footer .footer-links a:hover {
+    color: #e5ff22;
+}
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+        @media (max-width: 1024px) {
+            nav { width: 95%; padding: 15px 30px; }
+            .destinations-hero h1 { font-size: 4rem; }
+        }
+
+        @media (max-width: 768px) {
+            nav { flex-wrap: wrap; justify-content: center; gap: 15px; padding: 15px; border-radius: 20px; }
+            .destinations-hero { padding: 140px 20px 80px; }
+            .destinations-hero h1 { font-size: 3rem; }
+            .destinations-hero p  { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+            <!-- Logo: upper left -->
+        <a href="home2.html" class="logo">
+            <img src="BicolWaveslogo.png" alt="Bicol Waves Logo">
+            <span class="logo-text">BICOL WAVES</span>
+        </a>
+
+    <nav>
+        <a href="home2.html"       class="nav-link">Home</a>
+        <a href="beaches.html"     class="nav-link">Beaches</a>
+        <a href="destination.html" class="nav-link active">Destinations</a>
+        <a href="blog.html"                class="nav-link">Blog</a>
+        <a href="Contact.html"                class="nav-link">Contact</a>
+    </nav>
+
+    <!-- HERO -->
+    <div class="destinations-hero">
+        <h1>Destinations</h1>
+        <p>Top spots across 6 Bicol provinces</p>
+
+        <div class="waves-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="#f4fbfd" fill-opacity="1"
+                      d="M0,192L48,186.7C96,181,192,171,288,181.3C384,192,480,224,576,208C672,192,768,128,864,122.7C960,117,1056,171,1152,197.3C1248,224,1344,224,1392,224L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="section">
+        <div class="container">
+
+            <!-- Filters -->
+            <div class="filter-bar" id="dest-filters">
+                <button class="filter-btn active" data-target="all">All</button>
+                <button class="filter-btn" data-target="camarines-norte">Camarines Norte</button>
+                <button class="filter-btn" data-target="camarines-sur">Camarines Sur</button>
+                <button class="filter-btn" data-target="albay">Albay</button>
+                <button class="filter-btn" data-target="sorsogon">Sorsogon</button>
+                <button class="filter-btn" data-target="catanduanes">Catanduanes</button>
+                <button class="filter-btn" data-target="masbate">Masbate</button>
+            </div>
+
+            <!-- Grid -->
+            <div class="destinations-grid">
+
+                <div class="dest-card" data-province="camarines-sur">
+                    <div class="dest-card-img">
+                        <img src="beaches/Caramoan.jpg" alt="Caramoan Peninsula"
+                             onerror="this.src='https://via.placeholder.com/400x200?text=Image+Not+Found'">
+                    </div>
+                    <div class="dest-card-body">
+                        <h3>Caramoan Peninsula</h3>
+                        <p>A UNESCO-worthy paradise with limestone cliffs, lagoons, and 40+ islands. Filming site for international Survivor editions.</p>
+                        <div class="meta-row">
+                            <span class="best-time">Best Time: Nov–May</span>
+                            <span class="type-label">Island Hopping</span>
+                        </div>
+                        <div class="rating">★★★★★</div>
+                        <span class="dest-province-tag">Camarines Sur</span>
+                    </div>
+                </div>
+
+                <div class="dest-card" data-province="sorsogon">
+                    <div class="dest-card-img">
+                        <img src="beaches/Donsol.jpg" alt="Donsol Whale Watching"
+                             onerror="this.src='https://via.placeholder.com/400x200?text=Image+Not+Found'">
+                    </div>
+                    <div class="dest-card-body">
+                        <h3>Donsol Whale Watching</h3>
+                        <p>The world's largest known aggregation of whale sharks (butanding). Join a registered boat for an unforgettable swim-with experience.</p>
+                        <div class="meta-row">
+                            <span class="best-time">Best Time: Nov–Jun</span>
+                            <span class="type-label">Wildlife</span>
+                        </div>
+                        <div class="rating">★★★★★</div>
+                        <span class="dest-province-tag">Sorsogon</span>
+                    </div>
+                </div>
+
+                <div class="dest-card" data-province="albay">
+                    <div class="dest-card-img">
+                        <img src="beaches/Misibis.jpg" alt="Misibis Bay"
+                             onerror="this.src='https://via.placeholder.com/400x200?text=Image+Not+Found'">
+                    </div>
+                    <div class="dest-card-body">
+                        <h3>Misibis Bay</h3>
+                        <p>Luxury cove resort set against the dramatic backdrop of Mount Mayon volcano — black-sand beaches and world-class amenities.</p>
+                        <div class="meta-row">
+                            <span class="best-time">Best Time: Year-round</span>
+                            <span class="type-label">Adventure</span>
+                        </div>
+                        <div class="rating">★★★★★</div>
+                        <span class="dest-province-tag">Albay</span>
+                    </div>
+                </div>
+
+                <div class="dest-card" data-province="catanduanes">
+                    <div class="dest-card-img">
+                        <img src="beaches/puraran.jpg" alt="Puraran Surf Camp"
+                             onerror="this.src='https://via.placeholder.com/400x200?text=Image+Not+Found'">
+                    </div>
+                    <div class="dest-card-body">
+                        <h3>Puraran Surf Camp</h3>
+                        <p>Asia's premier surfing destination with the famous "Majestic" waves. Surf camps welcome beginners and pros alike.</p>
+                        <div class="meta-row">
+                            <span class="best-time">Best Time: Sep–Dec</span>
+                            <span class="type-label">Surfing</span>
+                        </div>
+                        <div class="rating">★★★★★</div>
+                        <span class="dest-province-tag">Catanduanes</span>
+                    </div>
+                </div>
+
+                <div class="dest-card" data-province="camarines-norte">
+                    <div class="dest-card-img">
+                        <img src="beaches/Apuao Pequeña.jpg" alt="Apuao Grande Island"
+                             onerror="this.src='https://via.placeholder.com/400x200?text=Image+Not+Found'">
+                    </div>
+                    <div class="dest-card-body">
+                        <h3>Apuao Grande Island</h3>
+                        <p>A remote paradise off Mercedes with crystal-clear lagoons, white sand, and zero commercial development — totally untouched.</p>
+                        <div class="meta-row">
+                            <span class="best-time">Best Time: Mar–May</span>
+                            <span class="type-label">Beach Escape</span>
+                        </div>
+                        <div class="rating">★★★★★</div>
+                        <span class="dest-province-tag">Camarines Norte</span>
+                    </div>
+                </div>
+
+                <div class="dest-card" data-province="masbate">
+                    <div class="dest-card-img">
+                        <img src="beaches/Ticao.jpg" alt="Ticao Island Manta Bowl"
+                             onerror="this.src='https://via.placeholder.com/400x200?text=Image+Not+Found'">
+                    </div>
+                    <div class="dest-card-body">
+                        <h3>Ticao Island Manta Bowl</h3>
+                        <p>One of the world's top dive sites, where manta rays congregate at a cleaning station. Visible year-round.</p>
+                        <div class="meta-row">
+                            <span class="best-time">Best Time: Oct–May</span>
+                            <span class="type-label">Diving</span>
+                        </div>
+                        <div class="rating">★★★★★</div>
+                        <span class="dest-province-tag">Masbate</span>
+                    </div>
+                </div>
+
+                <div class="dest-card" data-province="sorsogon">
+                    <div class="dest-card-img">
+                        <img src="beaches/Subic.jpg" alt="Subic Beach Sorsogon"
+                             onerror="this.src='https://via.placeholder.com/400x200?text=Image+Not+Found'">
+                    </div>
+                    <div class="dest-card-body">
+                        <h3>Subic Beach Sorsogon</h3>
+                        <p>A stunningly beautiful pink-sand beach accessible only by boat. Limited tourism means a totally crowd-free experience.</p>
+                        <div class="meta-row">
+                            <span class="best-time">Best Time: Dec–May</span>
+                            <span class="type-label">Beach</span>
+                        </div>
+                        <div class="rating">★★★★★</div>
+                        <span class="dest-province-tag">Sorsogon</span>
+                    </div>
+                </div>
+
+                <div class="dest-card" data-province="camarines-sur">
+                    <div class="dest-card-img">
+                        <img src="beaches/CWC.png" alt="CamSur Watersports Complex"
+                             onerror="this.src='https://via.placeholder.com/400x200?text=Image+Not+Found'">
+                    </div>
+                    <div class="dest-card-body">
+                        <h3>CamSur Watersports Complex</h3>
+                        <p>Asia's premier cable wake-boarding park, open year-round. Great for all skill levels and families.</p>
+                        <div class="meta-row">
+                            <span class="best-time">Best Time: Year-round</span>
+                            <span class="type-label">Watersports</span>
+                        </div>
+                        <div class="rating">★★★★★</div>
+                        <span class="dest-province-tag">Camarines Sur</span>
+                    </div>
+                </div>
+
+                <div class="dest-card" data-province="camarines-norte">
+                    <div class="dest-card-img">
+                        <img src="beaches/capalonga.webp" alt="Capalonga Eco-Park"
+                             onerror="this.src='https://via.placeholder.com/400x200?text=Image+Not+Found'">
+                    </div>
+                    <div class="dest-card-body">
+                        <h3>Capalonga Eco-Park</h3>
+                        <p>Mangrove forests, fish sanctuaries, and riverside beaches — an eco-tourism gem on the northern Bicol coast.</p>
+                        <div class="meta-row">
+                            <span class="best-time">Best Time: Year-round</span>
+                            <span class="type-label">Eco-Tourism</span>
+                        </div>
+                        <div class="rating">★★★★★</div>
+                        <span class="dest-province-tag">Camarines Norte</span>
+                    </div>
+                </div>
+
+            </div><!-- /destinations-grid -->
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-brand">
+            <img src="BicolWaveslogo.png" alt="Bicol Waves Logo" class="footer-logo-img">
+            <div class="footer-logo">BICOL WAVES</div>
+        </div>
+        <div class="footer-links">
+            <a href="home2.html" class="nav-link">Home</a>
+            <a href="beaches.html" class="nav-link">Beaches</a>
+            <a href="destination.html" class="nav-link">Destinations</a>
+            <a href="blog.html" class="nav-link">Blog</a>
+            <a href="Contact.html" class="nav-link">Contact</a>
+        </div>
+        <p>© 2025 Bicol Waves. Celebrating the coasts of the Bicol Region.</p>
+    </footer>
+
+    <script>
+        // =========================================
+        // FILTER
+        // =========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.filter-btn');
+            const cards   = document.querySelectorAll('.dest-card');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const target = btn.getAttribute('data-target');
+                    cards.forEach(card => {
+                        if (target === 'all' || card.getAttribute('data-province') === target) {
+                            card.classList.remove('hide');
+                        } else {
+                            card.classList.add('hide');
+                        }
+                    });
+                });
+            });
+        });
+
+        // =========================================
+        // PAGE TRANSITIONS
+        // =========================================
+        window.onload = () => {
+            document.body.classList.add('fade-in');
+        };
+
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                document.body.classList.remove('fade-out');
+                document.body.classList.add('fade-in');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const target = this.getAttribute('href');
+                    if (target && target !== '#' && !target.startsWith('#') && !target.includes('?')) {
+                        e.preventDefault();
+                        document.body.classList.remove('fade-in');
+                        document.body.classList.add('fade-out');
+                        setTimeout(() => { window.location.href = target; }, 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
